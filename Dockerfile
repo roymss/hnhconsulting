@@ -42,7 +42,9 @@ RUN chown -R www-data:www-data /var/www/html/storage /var/www/html/bootstrap/cac
 
 # 🛠️ SOLUSI 2: Paksa konfigurasi environment langsung ke sistem Docker
 ENV APP_ENV=production
-ENV APP_DEBUG=true
+ENV APP_DEBUG=false
+ENV APP_URL=https://roymss-lexos-app.hf.space
+ENV ASSET_URL=https://roymss-lexos-app.hf.space
 # Mengaktifkan debug sementara (true) agar jika masih error 500, 
 # detail error-nya akan tertulis jelas di layar browser Anda, bukan angka 500 polos lagi.
 
@@ -53,6 +55,7 @@ EXPOSE 7860
 CMD touch database/database.sqlite && \
     php artisan key:generate --force && \
     php artisan migrate --force && \
+    sed -i 's/\$proxies/\$proxies = "*"/g' app/Http/Middleware/TrustProxies.php || true && \
     php artisan config:cache && \
     php artisan route:cache && \
     php artisan view:cache && \
