@@ -31,7 +31,7 @@ COPY . .
 
 # Install dependencies Laravel & React
 RUN composer install --no-dev --optimize-autoloader
-RUN npm install
+RUN npm install --legacy-peer-deps
 RUN npm run build
 
 # Atur permission folder storage & bootstrap
