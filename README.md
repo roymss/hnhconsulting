@@ -56,3 +56,14 @@ If you discover a security vulnerability within Laravel, please send an e-mail t
 ## License
 
 The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+---
+title: Lexos App
+emoji: 😻
+colorFrom: green
+colorTo: green
+sdk: docker
+pinned: false
+short_description: Legal-Tech platform built with Laravel and React.
+---
+
+Check out the configuration reference at https://huggingface.co/docs/hub/spaces-config-reference
