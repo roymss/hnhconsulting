@@ -160,6 +160,12 @@ export default function Welcome({ auth }) {
                                     </button>
                                 </div>
 
+                                <Link href="/services" className="text-sm font-semibold text-slate-600 hover:text-black transition-colors">
+                                    All Services
+                                </Link>
+                                <Link href="/articles" className="text-sm font-semibold text-slate-600 hover:text-black transition-colors">
+                                    Articles & Blog
+                                </Link>
                                 <a href="#services-section" className="text-sm font-semibold text-slate-600 hover:text-black transition-colors">
                                     Featured Services
                                 </a>
@@ -221,7 +227,7 @@ export default function Welcome({ auth }) {
                         onMouseEnter={() => setIsMegaMenuOpen(true)}
                         onMouseLeave={() => setIsMegaMenuOpen(false)}
                     >
-                        <MegaMenu isOpen={isMegaMenuOpen} onSelectService={handleSelectService} />
+                        <MegaMenu isOpen={isMegaMenuOpen} onClose={() => setIsMegaMenuOpen(false)} />
                     </div>
                 </header>
 

@@ -20,6 +20,12 @@ class DatabaseSeeder extends Seeder
         User::factory()->create([
             'name' => 'Test User',
             'email' => 'test@example.com',
+            'password' => bcrypt('password'), // Ensure we know the password
+        ]);
+
+        $this->call([
+            ServiceSeeder::class,
+            ArticleSeeder::class,
         ]);
     }
 }
