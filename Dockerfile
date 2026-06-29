@@ -1,5 +1,5 @@
 # Menggunakan image PHP resmi dengan ekstensi yang dibutuhkan Laravel
-FROM php:8.2-fpm-alpine
+FROM php:8.4-fpm-alpine
 
 # Install system dependencies & Node.js (untuk React/Vite)
 RUN apk add --no-cache \
