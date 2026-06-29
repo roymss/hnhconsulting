@@ -50,7 +50,9 @@ ENV APP_DEBUG=true
 EXPOSE 7860
 
 # 🚀 SOLUSI 3: Pastikan APP_KEY di-generate setiap kali kontainer dinyalakan
-CMD php artisan key:generate --force && \
+CMD touch database/database.sqlite && \
+    php artisan key:generate --force && \
+    php artisan migrate --force && \
     php artisan config:cache && \
     php artisan route:cache && \
     php artisan view:cache && \
