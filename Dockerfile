@@ -52,7 +52,9 @@ ENV ASSET_URL=https://roymss-lexos-app.hf.space
 EXPOSE 7860
 
 # 🚀 SOLUSI 3: Pastikan APP_KEY di-generate setiap kali kontainer dinyalakan
-CMD php artisan key:generate --force && \
+CMD touch database/database.sqlite && \
+    php artisan key:generate --force && \
+    php artisan migrate --seed --force && \
     sed -i 's/\$proxies/\$proxies = "*"/g' app/Http/Middleware/TrustProxies.php || true && \
     php artisan config:cache && \
     php artisan route:cache && \
