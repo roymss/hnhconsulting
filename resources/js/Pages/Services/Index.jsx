@@ -108,7 +108,7 @@ export default function Index({ servicesByCategory }) {
 
     return (
         <PublicLayout>
-            <Head title="Layanan Hukum & Legalitas Lengkap - LEXOS" />
+            <Head title="Layanan Hukum & Legalitas Lengkap - HnH Consulting" />
 
             <div className="max-w-7xl mx-auto px-6 py-12 md:py-20 flex flex-col gap-16">
                 {/* Hero / Page Header */}

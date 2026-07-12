@@ -1,7 +1,7 @@
 import React from 'react';
 
 /**
- * LexosLogo - Professional SVG logo for LEXOS
+ * LexosLogo - Professional SVG logo for HnH Consulting
  * Depicts a stylized "L" intertwined with a legal scale/balance beam motif
  * Color variants: 'dark' (black on light), 'light' (white on dark), 'color' (emerald accent)
  */
@@ -41,37 +41,21 @@ export default function LexosLogo({ variant = 'dark', size = 'md', showWordmark 
 
     return (
         <div className={`flex items-center gap-2.5 ${className}`}>
-            {/* Icon Mark */}
+            {/* Icon Mark - Globe */}
             <svg
                 width={s.icon}
                 height={s.icon}
-                viewBox="0 0 48 48"
+                viewBox="0 0 24 24"
                 fill="none"
-                xmlns="http://www.w3.org/2000/svg"
+                stroke={c.accent}
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
                 aria-hidden="true"
             >
-                {/* Background rounded square */}
-                <rect width="48" height="48" rx="12" fill={c.bg} />
-
-                {/* Balance beam - horizontal rod */}
-                <rect x="8" y="20" width="32" height="2.5" rx="1.25" fill={c.accent} opacity="0.9" />
-
-                {/* Center pillar */}
-                <rect x="22.75" y="14" width="2.5" height="20" rx="1.25" fill={c.accent} />
-
-                {/* Left scale pan */}
-                <line x1="10" y1="21.25" x2="10" y2="30" stroke={c.accent} strokeWidth="2" strokeLinecap="round" />
-                <path d="M6 30 Q10 33 14 30" stroke={c.accent} strokeWidth="2" fill="none" strokeLinecap="round" />
-
-                {/* Right scale pan */}
-                <line x1="38" y1="21.25" x2="38" y2="30" stroke={c.accent} strokeWidth="2" strokeLinecap="round" />
-                <path d="M34 30 Q38 33 42 30" stroke={c.accent} strokeWidth="2" fill="none" strokeLinecap="round" />
-
-                {/* "L" letterform embedded subtly */}
-                <rect x="20" y="34" width="10" height="2" rx="1" fill={c.accent} opacity="0.7" />
-
-                {/* Top finial of the pillar */}
-                <circle cx="24" cy="13" r="2.5" fill={c.accent} />
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="2" y1="12" x2="22" y2="12"></line>
+                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
             </svg>
 
             {/* Wordmark */}
@@ -81,7 +65,7 @@ export default function LexosLogo({ variant = 'dark', size = 'md', showWordmark 
                         className={`font-black tracking-tight leading-none ${s.text}`}
                         style={{ color: c.text, letterSpacing: '-0.02em' }}
                     >
-                        LEXOS
+                        HnH Consulting
                     </span>
                     <span
                         className="text-[9px] font-bold tracking-widest uppercase mt-0.5"

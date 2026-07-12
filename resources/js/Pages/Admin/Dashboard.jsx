@@ -22,7 +22,7 @@ export default function Dashboard({ stats, recentArticles, recentServices }) {
                             <span className="text-xs font-bold text-emerald-400 uppercase tracking-widest">Administrator Portal</span>
                             <h2 className="text-2xl md:text-3xl font-black text-white leading-tight">Selamat Datang Kembali!</h2>
                             <p className="text-xs md:text-sm text-slate-400 font-medium max-w-xl">
-                                Kelola artikel hukum, berita, dan layanan legalitas LEXOS melalui dasbor manajemen ini.
+                                Kelola artikel hukum, berita, dan layanan legalitas HnH Consulting melalui dasbor manajemen ini.
                             </p>
                         </div>
                         <div className="flex flex-wrap items-center gap-3">

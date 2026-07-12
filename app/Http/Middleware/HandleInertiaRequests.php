@@ -34,6 +34,7 @@ class HandleInertiaRequests extends Middleware
             'auth' => [
                 'user' => $request->user(),
             ],
+            'services' => \App\Models\Service::ordered()->get(['id', 'name', 'price', 'category']),
         ];
     }
 }

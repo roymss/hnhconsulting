@@ -1,7 +1,7 @@
 import LexosLogo from '@/Components/LexosLogo';
 
 /**
- * ApplicationLogo - Wrapper that renders the LEXOS branded logo.
+ * ApplicationLogo - Wrapper that renders the HnH Consulting branded logo.
  * Props forwarded for backwards-compatibility (className, etc.).
  * The 'variant' prop can be 'dark' (default) or 'light'.
  */

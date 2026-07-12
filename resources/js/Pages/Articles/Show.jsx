@@ -7,7 +7,7 @@ export default function Show({ article, relatedArticles }) {
 
     return (
         <PublicLayout>
-            <Head title={`${article.title} - LEXOS`} />
+            <Head title={`${article.title} - HnH Consulting`} />
 
             <div className="max-w-7xl mx-auto px-6 py-12 md:py-16">
                 {/* Back button */}
@@ -35,7 +35,7 @@ export default function Show({ article, relatedArticles }) {
                                 {article.title}
                             </h1>
                             <div className="flex items-center gap-2.5 text-xs text-slate-400 font-bold uppercase tracking-wider">
-                                <span>Oleh {article.author?.name || 'Tim Hukum LEXOS'}</span>
+                                <span>Oleh {article.author?.name || 'Tim Hukum HnH Consulting'}</span>
                                 <span>·</span>
                                 <span>
                                     {article.published_at
@@ -60,7 +60,7 @@ export default function Show({ article, relatedArticles }) {
                             ) : (
                                 <div className="absolute inset-0 bg-gradient-to-br from-[#0a0f1e] to-black flex flex-col items-center justify-center text-white">
                                     <div className="absolute inset-0 bg-gradient-to-br from-emerald-500/5 to-transparent pointer-events-none" />
-                                    <span className="font-black text-3xl tracking-tight text-emerald-400">LEXOS</span>
+                                    <span className="font-black text-3xl tracking-tight text-emerald-400">HnH Consulting</span>
                                     <span className="text-xs uppercase font-bold text-slate-500 tracking-widest mt-1.5">Legal Services</span>
                                 </div>
                             )}
@@ -97,7 +97,7 @@ export default function Show({ article, relatedArticles }) {
                             <div className="absolute -top-10 -right-10 w-24 h-24 bg-emerald-500/10 rounded-full blur-2xl" />
                             <h4 className="font-extrabold text-sm uppercase tracking-wider text-emerald-400">Platform Hukum Digital</h4>
                             <p className="text-xs text-slate-400 leading-relaxed font-medium">
-                                LEXOS membantu mendirikan badan usaha & perizinan dengan proses digital, harga transparan, dan garansi uang kembali.
+                                HnH Consulting membantu mendirikan badan usaha & perizinan dengan proses digital, harga transparan, dan garansi uang kembali.
                             </p>
                             <button
                                 onClick={() => openOrderModal('Konsultasi Cepat Sidebar')}

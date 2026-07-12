@@ -48,7 +48,7 @@ export default function Index({ articles, filters, categories }) {
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                     <div className="flex flex-col gap-1">
                         <h2 className="text-lg font-bold text-white">Daftar Artikel ({articles.total})</h2>
-                        <p className="text-xs text-slate-400 font-medium">Buat, ubah, atau hapus konten blog/artikel hukum di LEXOS.</p>
+                        <p className="text-xs text-slate-400 font-medium">Buat, ubah, atau hapus konten blog/artikel hukum di HnH Consulting.</p>
                     </div>
                     <Link
                         href={route('admin.articles.create')}

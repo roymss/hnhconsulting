@@ -22,7 +22,7 @@ export default function Login({ status, canResetPassword }) {
 
     return (
         <GuestLayout>
-            <Head title="Masuk ke Akun – LEXOS" />
+            <Head title="Masuk ke Akun – HnH Consulting" />
 
             <div className="px-8 pt-8 pb-8 flex flex-col gap-6">
                 {/* Header */}
@@ -35,7 +35,7 @@ export default function Login({ status, canResetPassword }) {
                         </div>
                     </div>
                     <h2 className="text-2xl font-black text-slate-900 tracking-tight">Selamat Datang Kembali</h2>
-                    <p className="text-sm text-slate-500 font-medium">Masuk ke portal klien LEXOS Anda.</p>
+                    <p className="text-sm text-slate-500 font-medium">Masuk ke portal klien HnH Consulting Anda.</p>
                 </div>
 
                 {/* Status message */}
@@ -188,23 +188,7 @@ export default function Login({ status, canResetPassword }) {
                     </button>
                 </form>
 
-                {/* Divider */}
-                <div className="relative flex items-center gap-3">
-                    <div className="flex-1 h-px bg-slate-200" />
-                    <span className="text-[11px] font-semibold text-slate-400 uppercase tracking-widest">atau</span>
-                    <div className="flex-1 h-px bg-slate-200" />
-                </div>
 
-                {/* Register link */}
-                <p className="text-center text-sm text-slate-500 font-medium">
-                    Belum punya akun?{' '}
-                    <Link
-                        href={route('register')}
-                        className="text-emerald-600 hover:text-emerald-700 font-bold transition-colors"
-                    >
-                        Daftar Gratis
-                    </Link>
-                </p>
             </div>
         </GuestLayout>
     );

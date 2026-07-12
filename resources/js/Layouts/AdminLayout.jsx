@@ -4,7 +4,7 @@ import LexosLogo from '@/Components/LexosLogo';
 import Dropdown from '@/Components/Dropdown';
 
 export default function AdminLayout({ children, header }) {
-    const user = usePage().props.auth.user;
+    const user = usePage().props.auth?.user;
     const [isSidebarOpen, setIsSidebarOpen] = useState(true);
 
     const navItems = [
@@ -32,6 +32,15 @@ export default function AdminLayout({ children, header }) {
             icon: (
                 <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                     <path strokeLinecap="round" strokeLinejoin="round" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                </svg>
+            )
+        },
+        {
+            name: 'Orders',
+            route: 'admin.orders.index',
+            icon: (
+                <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
                 </svg>
             )
         }
@@ -63,7 +72,10 @@ export default function AdminLayout({ children, header }) {
                 {/* Sidebar Navigation */}
                 <nav className="flex-1 px-4 py-6 space-y-1.5 overflow-y-auto">
                     {navItems.map((item, index) => {
-                        const isActive = route().current(item.route) || (item.route === 'admin.articles.index' && route().current('admin.articles.*')) || (item.route === 'admin.services.index' && route().current('admin.services.*'));
+                        const isActive = route().current(item.route) || 
+                            (item.route === 'admin.articles.index' && route().current('admin.articles.*')) || 
+                            (item.route === 'admin.services.index' && route().current('admin.services.*')) ||
+                            (item.route === 'admin.orders.index' && route().current('admin.orders.*'));
                         return (
                             <Link
                                 key={index}
@@ -100,7 +112,7 @@ export default function AdminLayout({ children, header }) {
             {/* Main Content Wrapper */}
             <div className="flex-1 flex flex-col min-w-0 bg-[#0d1527]">
                 {/* Topbar Header */}
-                <header className="h-20 bg-[#0a0f1e] border-b border-slate-800/60 flex items-center justify-between px-6 sticky top-0 z-10">
+                <header className="h-20 bg-[#0a0f1e] border-b border-slate-800/60 flex items-center justify-between px-6 sticky top-0 z-50">
                     <div className="flex items-center gap-4">
                         <button
                             onClick={() => setIsSidebarOpen(!isSidebarOpen)}
@@ -120,10 +132,10 @@ export default function AdminLayout({ children, header }) {
                                 <Dropdown.Trigger>
                                     <button className="flex items-center gap-3 px-3 py-1.5 rounded-full border border-slate-800 hover:border-slate-700 bg-slate-900/50 hover:bg-slate-900 text-left transition-all duration-200">
                                         <div className="w-8 h-8 rounded-full bg-gradient-to-br from-emerald-400 to-teal-500 flex items-center justify-center text-white text-xs font-black">
-                                            {user.name.substring(0, 2).toUpperCase()}
+                                            {user?.name ? user.name.substring(0, 2).toUpperCase() : 'AD'}
                                         </div>
                                         <div className="hidden sm:flex flex-col pr-1">
-                                            <span className="text-xs font-bold text-white">{user.name}</span>
+                                            <span className="text-xs font-bold text-white">{user?.name || 'Administrator'}</span>
                                             <span className="text-[10px] text-slate-500 font-medium">Administrator</span>
                                         </div>
                                         <svg className="w-4 h-4 text-slate-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -135,7 +147,7 @@ export default function AdminLayout({ children, header }) {
                                 <Dropdown.Content align="right" width="48" contentClasses="py-1 bg-[#0a0f1e] border border-slate-800">
                                     <div className="px-4 py-2 border-b border-slate-800">
                                         <p className="text-xs text-slate-500">Sign in as</p>
-                                        <p className="text-xs font-bold text-white truncate">{user.email}</p>
+                                        <p className="text-xs font-bold text-white truncate">{user?.email || 'admin@example.com'}</p>
                                     </div>
                                     <Dropdown.Link href={route('profile.edit')} className="text-slate-300 hover:text-white hover:bg-slate-800/40">
                                         Profile Settings

@@ -25,14 +25,14 @@ export default function Index({ articles, filters, categories }) {
 
     return (
         <PublicLayout>
-            <Head title="Artikel & Edukasi Hukum - LEXOS" />
+            <Head title="Artikel & Edukasi Hukum - HnH Consulting" />
 
             <div className="max-w-7xl mx-auto px-6 py-12 md:py-20 flex flex-col gap-12">
                 {/* Hero / Page Header */}
                 <div className="text-center flex flex-col items-center gap-4 max-w-2xl mx-auto">
                     <span className="inline-flex items-center gap-1.5 px-4 py-1 bg-emerald-50 border border-emerald-100 text-emerald-800 text-xs font-bold uppercase tracking-wider rounded-full">
                         <span className="w-1.5 h-1.5 bg-emerald-500 rounded-full"></span>
-                        LEXOS Knowledge Base
+                        HnH Consulting Knowledge Base
                     </span>
                     <h1 className="text-3xl md:text-5xl font-black tracking-tight text-slate-900 leading-tight">
                         Edukasi Hukum & <br className="hidden md:inline" />
@@ -121,7 +121,7 @@ export default function Index({ articles, filters, categories }) {
                                         <div className="w-full h-full flex flex-col items-center justify-center bg-slate-900 text-white p-6 relative">
                                             {/* Geometric accent */}
                                             <div className="absolute inset-0 bg-gradient-to-br from-emerald-500/10 to-teal-500/10 pointer-events-none" />
-                                            <span className="font-black text-xl tracking-tight text-emerald-400">LEXOS</span>
+                                            <span className="font-black text-xl tracking-tight text-emerald-400">HnH Consulting</span>
                                             <span className="text-[10px] uppercase font-bold text-slate-500 tracking-wider mt-1">Legal Services</span>
                                         </div>
                                     )}

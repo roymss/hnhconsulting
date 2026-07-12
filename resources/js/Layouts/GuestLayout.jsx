@@ -10,14 +10,14 @@ export default function GuestLayout({ children }) {
 
     const testimonials = [
         {
-            text: "LEXOS membantu PT kami berdiri dalam 3 hari kerja. Prosesnya transparan dan tim mereka sangat responsif!",
+            text: "HnH Consulting membantu PT kami berdiri dalam 3 hari kerja. Prosesnya transparan dan tim mereka sangat responsif!",
             author: "Budi Santoso",
             role: "Founder, PT Maju Kreatif",
             initials: "BS",
             color: "from-emerald-400 to-teal-500"
         },
         {
-            text: "Merek dagang kami terdaftar resmi di DJKI berkat LEXOS. Prosesnya mudah dan harga sangat kompetitif.",
+            text: "Merek dagang kami terdaftar resmi di DJKI berkat HnH Consulting. Prosesnya mudah dan harga sangat kompetitif.",
             author: "Sari Dewi",
             role: "CEO, CV Cahaya Nusantara",
             initials: "SD",
@@ -148,11 +148,11 @@ export default function GuestLayout({ children }) {
                             <a href="#" className="text-slate-600 hover:text-black font-semibold transition-colors">Syarat Layanan</a>
                             {' '}dan{' '}
                             <a href="#" className="text-slate-600 hover:text-black font-semibold transition-colors">Kebijakan Privasi</a>
-                            {' '}LEXOS.
+                            {' '}HnH Consulting.
                         </p>
 
                         <p className="text-center text-[10px] text-slate-300 font-medium">
-                            © 2026 LEXOS Technology Pte. Ltd. — Semua hak dilindungi.
+                            © 2026 HnH Consulting Technology Pte. Ltd. — Semua hak dilindungi.
                         </p>
                     </div>
                 </div>

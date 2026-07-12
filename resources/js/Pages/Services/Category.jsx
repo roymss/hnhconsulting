@@ -19,7 +19,7 @@ export default function Category({ services, category, allCategories }) {
 
     return (
         <PublicLayout>
-            <Head title={`Layanan ${category} - LEXOS`} />
+            <Head title={`Layanan ${category} - HnH Consulting`} />
 
             <div className="max-w-7xl mx-auto px-6 py-12 md:py-16 flex flex-col gap-12">
                 {/* Back Link */}
@@ -154,7 +154,7 @@ export default function Category({ services, category, allCategories }) {
                                 Tidak menemukan layanan yang Anda cari? Konsultasikan langsung via WA bersama analis hukum kami secara gratis.
                             </p>
                             <a
-                                href="https://wa.me/628123456789"
+                                href="https://wa.me/6281286056398"
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 className="w-full bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-center text-xs py-3 rounded-full transition-colors"

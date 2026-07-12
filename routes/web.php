@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\ArticleController;
+use App\Http\Controllers\OrderController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\ServiceController;
 use Illuminate\Foundation\Application;
@@ -21,12 +22,15 @@ Route::get('/', function () {
 Route::get('/articles', [ArticleController::class, 'publicIndex'])->name('articles.index');
 Route::get('/articles/{slug}', [ArticleController::class, 'show'])->name('articles.show');
 
+// Order Submission
+Route::post('/orders', [OrderController::class, 'store'])->name('orders.store');
+
 // Public Service routes
 Route::get('/services', [ServiceController::class, 'publicIndex'])->name('services.index');
 Route::get('/services/{category}', [ServiceController::class, 'showCategory'])->name('services.category');
 
 // Admin Dashboard routes (authenticated)
-Route::middleware(['auth', 'verified'])->group(function () {
+Route::middleware(['auth', 'verified', \App\Http\Middleware\IsAdmin::class])->group(function () {
     // Main Dashboard
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
@@ -45,7 +49,11 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/dashboard/services/{service}/edit', [ServiceController::class, 'edit'])->name('admin.services.edit');
     Route::put('/dashboard/services/{service}', [ServiceController::class, 'update'])->name('admin.services.update');
     Route::delete('/dashboard/services/{service}', [ServiceController::class, 'destroy'])->name('admin.services.destroy');
+    // Admin Orders
+    Route::get('/dashboard/orders', [\App\Http\Controllers\Admin\OrderController::class, 'index'])->name('admin.orders.index');
+    Route::get('/dashboard/orders/{order}/pdf', [\App\Http\Controllers\Admin\OrderController::class, 'downloadPdf'])->name('admin.orders.pdf');
 });
+
 
 Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
@@ -54,3 +62,4 @@ Route::middleware('auth')->group(function () {
 });
 
 require __DIR__.'/auth.php';
+
